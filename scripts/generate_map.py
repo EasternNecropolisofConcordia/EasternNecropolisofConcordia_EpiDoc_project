@@ -77,7 +77,7 @@ def collect_markers(xml_dir: str) -> list:
                 image = f"../images/inscriptions/{base}.jpg"
 
                 # ── People & occupation logic ───────────────────
-                persons = xp.evaluate("//*[local-name()='person']")
+                persons = xp.evaluate("//*[local-name()='person' or local-name()='personGrp']")
                 people_names = []
                 deceased_occupations = set()
 

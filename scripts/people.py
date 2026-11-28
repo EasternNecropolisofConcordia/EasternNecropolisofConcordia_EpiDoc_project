@@ -113,7 +113,7 @@ def run():
                 node = proc.parse_xml(xml_file_name=xml_path)
                 xpath_processor.set_context(xdm_item=node)
                 
-                persons = xpath_processor.evaluate("//*[local-name()='person']")
+                persons = xpath_processor.evaluate("//*[local-name()='person' or local-name()='personGrp']")
                 if persons is not None and persons.size > 0:
                     for i in range(persons.size):
                         person = persons.item_at(i)
@@ -146,7 +146,7 @@ def run():
                 target_link = "inscriptions/" + filename.replace('.xml', '.html')
 
                 # Find all persons
-                persons = xpath_processor.evaluate("//*[local-name()='person']")
+                persons = xpath_processor.evaluate("//*[local-name()='person' or local-name()='personGrp']")
                 
                 if persons is not None and persons.size > 0:
                     for i in range(persons.size):
@@ -164,9 +164,12 @@ def run():
                         
                         print(f"DEBUG: File {filename}, person {i}, ID found: {p_id}")
 
-                        # Detect if this is a group
+                        # Detect if this is a group: <personGrp>, or the older
+                        # <person role="group">
                         is_group = False
                         try:
+                            if xpath_processor.evaluate_single("local-name()").string_value == 'personGrp':
+                                is_group = True
                             role_attr = xpath_processor.evaluate("@role")
                             if role_attr and role_attr.size > 0:
                                 role_attr_val = role_attr.item_at(0).string_value.strip().lower()
