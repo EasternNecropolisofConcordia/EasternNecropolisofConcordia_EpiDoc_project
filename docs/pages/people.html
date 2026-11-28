@@ -1104,6 +1104,14 @@
         .person.hidden {
             display: none;
         }
+        /* the card reached through a link is highlighted for a moment */
+        .person.person-target {
+            animation: person-target 2.5s ease-out;
+        }
+        @keyframes person-target {
+            0%, 40% { box-shadow: 0 0 0 3px #6D2D2D; }
+            100% { box-shadow: 0 0 0 3px transparent; }
+        }
         
         /* Responsive */
         @media (max-width: 768px) {
@@ -1475,8 +1483,55 @@
             });
         }
 
-        // Initial render
+        // ---------- Links to a person's card ----------
+        // The cards are paginated and may be hidden by a filter, so a plain
+        // #id link cannot reach a card that is not on the current page:
+        // open the card's page first, then scroll to it.
+        function showCard(id) {
+            var card = document.getElementById(id);
+            if (!card || !card.classList.contains('person')) return false;
+            if (filteredCards.indexOf(card) === -1) {
+                // the card is hidden by a filter or by the search: clear them
+                document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(cb => cb.checked = false);
+                searchInput.value = '';
+                applyFilters();
+            }
+            var idx = filteredCards.indexOf(card);
+            if (idx === -1) return false;
+            currentPage = (itemsPerPage === 0) ? 1 : Math.floor(idx / itemsPerPage) + 1;
+            renderPage();
+            // instant: the site's CSS makes scrolling smooth, which over a long
+            // distance can be cut short when the layout changes
+            card.scrollIntoView({ behavior: 'instant', block: 'center' });
+            card.classList.remove('person-target');
+            void card.offsetWidth;  // restart the highlight if it is already running
+            card.classList.add('person-target');
+            return true;
+        }
+
+        function idFromHash() {
+            return location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+        }
+
+        // A click on a link to another card (the RELATIONSHIP lines)
+        document.getElementById('peopleList').addEventListener('click', function(e) {
+            var a = e.target.closest('a[href^="#"]');
+            if (!a) return;
+            var id = decodeURIComponent(a.getAttribute('href').slice(1));
+            if (showCard(id)) {
+                e.preventDefault();
+                history.pushState(null, '', '#' + encodeURIComponent(id));
+            }
+        });
+        // The browser's back and forward buttons, and a #id typed in the address bar
+        window.addEventListener('popstate', function() { if (idFromHash()) showCard(idFromHash()); });
+        window.addEventListener('hashchange', function() { if (idFromHash()) showCard(idFromHash()); });
+
+        // Initial render; a page opened as people.html#id shows that card,
+        // again once the images have loaded, since they change the layout
         applyFilters();
+        if (idFromHash()) showCard(idFromHash());
+        window.addEventListener('load', function() { if (idFromHash()) showCard(idFromHash()); });
     });
 
     // =============================================
