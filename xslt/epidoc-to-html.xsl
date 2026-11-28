@@ -515,7 +515,7 @@
                 <!-- PEOPLE SECTION -->
                 <details class="people">
                     <summary><h2>PEOPLE</h2></summary>
-                    <xsl:for-each select="//tei:listPerson/tei:person">
+                    <xsl:for-each select="//tei:listPerson/(tei:person | tei:personGrp)">
                         <xsl:element name="div">
                             <xsl:attribute name="class">person_record</xsl:attribute>
                             <xsl:attribute name="id">
@@ -576,7 +576,7 @@
                                                   <xsl:value-of select="@corresp"/>
                                                 </xsl:attribute>
                                                 <xsl:value-of
-                                                  select="normalize-space(//tei:person[@xml:id = substring-after(current()/@corresp, '#')]/tei:persName/tei:name[@type = 'full'])"/>
+                                                  select="normalize-space(//(tei:person | tei:personGrp)[@xml:id = substring-after(current()/@corresp, '#')]/tei:persName/tei:name[@type = 'full'])"/>
                                                 <xsl:text>)</xsl:text>
                                             </xsl:element>
                                         </xsl:if>
@@ -639,7 +639,7 @@
                                     <xsl:variable name="src"
                                         select="if ($file = '') then $doc else if (doc-available(resolve-uri($file, base-uri($doc)))) then doc(resolve-uri($file, base-uri($doc))) else ()"/>
                                     <xsl:variable name="other"
-                                        select="$src//tei:person[@xml:id = substring-after($target, '#')][1]"/>
+                                        select="$src//(tei:person | tei:personGrp)[@xml:id = substring-after($target, '#')][1]"/>
                                     <xsl:if test="exists($other)">
                                         <dt>
                                             <strong>RELATIONSHIP</strong>
