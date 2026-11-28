@@ -134,7 +134,7 @@
            <listPerson>
                <person xml:id="an_con1">
                    <persName>
-                       <name type="full">ignoratur</name>
+                       <name type="full">Unknown husband</name>
                        <name type="gens">ignoratur</name>
                    </persName>
                    <gender>m</gender>
@@ -143,7 +143,7 @@
                </person>
                <person xml:id="an_con2">
                    <persName>
-                       <name type="full">ignoratur</name>
+                       <name type="full">Unknown wife</name>
                        <name type="nomen">ignoratur</name>
                    </persName>
                    <gender>f</gender>
@@ -157,7 +157,7 @@
                              cert="low"/>
                </listRelation>
                <listRelation type="personal">
-                   <relation name="spouse" cert="low" mutual="#an_con1 #an_con2"/>
+                   <relation name="spouse" mutual="#an_con1 #an_con2"/>
                </listRelation>
            </listPerson>
         </particDesc>

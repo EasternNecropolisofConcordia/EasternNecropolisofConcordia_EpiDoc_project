@@ -156,14 +156,14 @@
                    <state type="numerus" ref="../vocabularies/organizations.xml#numerus-armaturarum"><label>Armaturarum</label></state>
                    <note type="role">deceased</note>
                </person>
-               <person xml:id="collegaecascinivi" role="group">
+               <personGrp xml:id="collegaecascinivi">
                    <persName>
-                       <name type="full">unknown</name>
+                       <name type="full">Unknown colleagues</name>
                    </persName>
                    <gender>m</gender>
                    <state type="occupation"><label>soldier</label></state>
                    <note type="role">dedicator</note>
-               </person>
+               </personGrp>
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#comparo"

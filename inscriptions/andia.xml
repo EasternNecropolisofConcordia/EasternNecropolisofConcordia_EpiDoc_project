@@ -132,7 +132,7 @@
         <profileDesc>
         <particDesc>
            <listPerson>
-               <person xml:id="flaviiservilii" role="group">
+               <personGrp xml:id="flaviiservilii">
                    <persName>
                        <name type="full">Flavii Servilii</name>
                        <name type="nomen" nymRef="latin">Flavius</name>
@@ -142,7 +142,7 @@
                    <gender>unknown</gender>
                    <state type="occupation" cert="low"><label>soldier</label></state>
                    <note type="role">dedicator</note>
-               </person>
+               </personGrp>
                <person xml:id="otraustaguta">
                  <persName>
                      <name type="full">Otraustaguta</name>

@@ -172,14 +172,14 @@
                    <state type="rank" ana="#protector"><label>protector</label></state>
                    <note type="role">dedicator</note>
                </person>
-               <person xml:id="collegaeioviniani" role="group">
+               <personGrp xml:id="collegaeioviniani">
                    <persName>
-                       <name type="full">unknown</name>
+                       <name type="full">Unknown colleagues</name>
                    </persName>
                    <gender>m</gender>
                    <state type="occupation"><label>soldier</label></state>
                    <note type="role">mentioned</note>
-               </person>
+               </personGrp>
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#pono"
