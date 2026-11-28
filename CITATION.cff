@@ -9,8 +9,9 @@ abstract: >-
   or third and the early fifth century AD, now preserved in the Museo
   Nazionale Concordiese di Portogruaro. Each file includes an interpretative
   transcription, critical apparatus, translation, commentary, bibliography,
-  and detailed prosopographical data, with taxonomies linked to external
-  authority files. Sepulchral sanctions are encoded with the recipient and
+  and detailed prosopographical data, including the kinship and colleague
+  relations between people, with taxonomies linked to external authority
+  files. Sepulchral sanctions are encoded with the recipient and
   the amount of the fine, the act by which each tomb was procured or
   entrusted is recorded together with the parties to it, and recurring
   formulae are identified in standoff. The repository also contains
@@ -26,8 +27,8 @@ repository-code: "https://github.com/EasternNecropolisofConcordia/EasternNecropo
 url: "https://tituliconcordienses.eu/"
 license: CC-BY-4.0
 doi: 10.5281/zenodo.22995898
-version: 1.2.1
-date-released: "2026-11-27"
+version: 1.3.0
+date-released: "2026-11-28"
 keywords:
   - Latin epigraphy
   - Greek epigraphy

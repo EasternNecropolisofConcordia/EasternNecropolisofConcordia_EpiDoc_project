@@ -25,7 +25,7 @@ Every EpiDoc file in `inscriptions/` captures a full epigraphic record:
 - **Decoration** — symbols such as Chi-Rho monograms and *hederae distinguentes*, linked to EAGLE and AAT vocabularies.
 - **Provenance** — find-spot, discovery date, current location, pixel coordinates on the 1879 necropolis plan (`plan_x`, `plan_y`).
 - **Dating** — chronological range with evidence criteria.
-- **Prosopography** — structured person records (`<listPerson>`) with gender, occupation (soldier, civilian, *fabricensis*, functionary), military rank, unit (*numerus*), family relationships, and onomastic components (*praenomen*, *nomen*, *cognomen*, *gens*).
+- **Prosopography** — structured person records (`<listPerson>`, with `<personGrp>` for groups) with gender, onomastic components (*praenomen*, *nomen*, *cognomen*, *gens*), occupation (soldier, civilian, *fabricensis*, functionary), military rank and unit (*numerus*) recorded as `<state>`, the unit linked to the same organization named in the edition, and, since version 1.3.0, personal relationships — kinship and colleagues — in a `<listRelation type="personal">`.
 - **Controlled vocabularies** — taxonomies for military ranks, chronological periods, places, occupations, sepulchral sanctions, commissioning acts and formulae, with external links (EAGLE, AAT, Wikidata, Latin Lexicon, Trismegistos, DARE, VIAF, TGN). Since version 1.2.0 these are also maintained as shared authority files in `vocabularies/`; the inscription files still carry their own copy, and the migration to the shared files is in progress.
 - **Critical edition** — Krummrey-Panciera-convention transcription with apparatus criticus.
 - **Translation** — bilingual English and Italian.
@@ -100,7 +100,7 @@ The website is built through an automated pipeline that transforms XML sources i
 3. **Prosopographic profiles** — `people.py` extracts `<listPerson>` data from every inscription and generates `people.html`, assigning a silhouette icon based on each individual's occupation (civilian, soldier, *fabricensis*, functionary, Greek merchant).
 4. **Necropolis map** — `generate_map.py` builds a Leaflet-based map using the 1879 plan as a raster layer and the `plan_x`/`plan_y` pixel coordinates from each inscription's `<provenance>` to place markers.
 5. **Bibliography & corpora** — `transform_bibliography.py` and `transform_corpora_databases.py` process `master_bibliography.xml` through their respective XSLT stylesheets to generate the reference pages.
-6. **Validation and deployment** — `deploy.yml` (GitHub Actions) first checks that every XML file is well formed and valid against the EpiDoc schema; only then does it run the scripts, so that a defective file cannot reach the published site. The site therefore stays in sync with the source data.
+6. **Validation and deployment** — `deploy.yml` (GitHub Actions) first checks that every XML file is well formed; only then does it run the scripts, so that a malformed file cannot reach the published site. The files are also validated against the EpiDoc schema, for now as a report that does not block publication. When several commits arrive in quick succession, only the latest run publishes the site. The site therefore stays in sync with the source data.
 
 Only three groups of pages are manually authored: the home page (`index.html`), the contextual pages (`context/`), and the Krummrey-Panciera diacritical signs reference.
 
@@ -108,7 +108,7 @@ Only three groups of pages are manually authored: the home page (`index.html`), 
 
 - **TEI/EpiDoc XML** — inscription encoding
 - **XSLT** — XML-to-HTML transformation
-- **Python** — scripting pipeline (lxml, etc.)
+- **Python** — scripting pipeline (saxonche)
 - **Leaflet.js** — interactive raster map
 - **GitHub Actions** — continuous deployment
 - **GitHub Pages** — hosting
@@ -133,7 +133,7 @@ Ogni file EpiDoc in `inscriptions/` contiene una scheda epigrafica completa:
 - **Decorazione** — simboli come monogrammi Chi-Rho e *hederae distinguentes*, collegati ai vocabolari EAGLE e AAT.
 - **Provenienza** — luogo di ritrovamento, data di scoperta, collocazione attuale, coordinate in pixel sulla pianta del 1879 della necropoli (`plan_x`, `plan_y`).
 - **Datazione** — intervallo cronologico con criteri di evidenza.
-- **Prosopografia** — schede strutturate per ogni individuo (`<listPerson>`) con genere, occupazione (soldato, civile, *fabricensis*, funzionario), grado militare, unità (*numerus*), relazioni familiari e componenti onomastiche (*praenomen*, *nomen*, *cognomen*, *gens*).
+- **Prosopografia** — schede strutturate per ogni individuo (`<listPerson>`, con `<personGrp>` per i gruppi) con genere, componenti onomastiche (*praenomen*, *nomen*, *cognomen*, *gens*), occupazione (soldato, civile, *fabricensis*, funzionario), grado militare e unità (*numerus*) registrati come `<state>`, con l'unità collegata alla stessa organizzazione nominata nell'edizione, e, dalla versione 1.3.0, le relazioni personali — parentela e colleganza — in un `<listRelation type="personal">`.
 - **Vocabolari controllati** — tassonomie per gradi militari, periodi cronologici, luoghi, occupazioni, sanzioni sepolcrali, atti di committenza e formule, con link esterni (EAGLE, AAT, Wikidata, Latin Lexicon, Trismegistos, DARE, VIAF, TGN). Dalla versione 1.2.0 sono mantenute anche come file di autorità condivisi in `vocabularies/`; i file delle iscrizioni conservano ancora la propria copia, e la migrazione ai file condivisi è in corso.
 - **Edizione critica** — trascrizione secondo le convenzioni Krummrey-Panciera con apparato critico.
 - **Traduzione** — bilingue inglese e italiano.
@@ -208,7 +208,7 @@ Il sito è costruito attraverso una pipeline automatizzata che trasforma i sorge
 3. **Profili prosopografici** — `people.py` estrae i dati `<listPerson>` da ogni iscrizione e genera `people.html`, assegnando un'icona silhouette in base all'occupazione dell'individuo (civile, soldato, *fabricensis*, funzionario, mercante greco).
 4. **Mappa della necropoli** — `generate_map.py` costruisce una mappa basata su Leaflet utilizzando la pianta del 1879 come layer raster e le coordinate in pixel `plan_x`/`plan_y` dal `<provenance>` di ogni iscrizione per posizionare i marcatori.
 5. **Bibliografia e corpora** — `transform_bibliography.py` e `transform_corpora_databases.py` elaborano `master_bibliography.xml` attraverso i rispettivi fogli XSLT per generare le pagine di riferimento.
-6. **Validazione e deploy** — `deploy.yml` (GitHub Actions) verifica anzitutto che ogni file XML sia ben formato e valido rispetto allo schema EpiDoc; solo allora esegue gli script, così che un file difettoso non possa raggiungere il sito pubblicato. Il sito resta quindi sincronizzato con i dati sorgente.
+6. **Validazione e deploy** — `deploy.yml` (GitHub Actions) verifica anzitutto che ogni file XML sia ben formato; solo allora esegue gli script, così che un file malformato non possa raggiungere il sito pubblicato. I file sono inoltre validati rispetto allo schema EpiDoc, per ora come segnalazione che non blocca la pubblicazione. Se più commit arrivano a breve distanza, solo l'ultima esecuzione pubblica il sito. Il sito resta quindi sincronizzato con i dati sorgente.
 
 Solo tre gruppi di pagine sono redatti manualmente: la home page (`index.html`), le pagine contestuali (`context/`) e la pagina di riferimento sui segni diacritici Krummrey-Panciera.
 
@@ -216,7 +216,7 @@ Solo tre gruppi di pagine sono redatti manualmente: la home page (`index.html`),
 
 - **TEI/EpiDoc XML** — codifica delle iscrizioni
 - **XSLT** — trasformazione XML-to-HTML
-- **Python** — pipeline di scripting (lxml, ecc.)
+- **Python** — pipeline di scripting (saxonche)
 - **Leaflet.js** — mappa raster interattiva
 - **GitHub Actions** — deploy continuo
 - **GitHub Pages** — hosting
