@@ -559,14 +559,16 @@
                                         <xsl:otherwise>unknown</xsl:otherwise>
                                     </xsl:choose>
                                 </dd>
-                                <xsl:for-each select="tei:note">
+                                <!-- <state> (occupation, rank, numerus: the value is in its
+                                     <label>) and <note> (role), in document order -->
+                                <xsl:for-each select="tei:state | tei:note">
                                     <dt>
                                         <strong>
                                             <xsl:value-of select="upper-case(@type)"/>
                                         </strong>
                                     </dt>
                                     <dd>
-                                        <xsl:value-of select="."/><xsl:if test="@cert = 'low'">?</xsl:if>
+                                        <xsl:value-of select="if (self::tei:state) then normalize-space(string-join(tei:label, ' ')) else ."/><xsl:if test="@cert = 'low'">?</xsl:if>
                                         <xsl:if test="@type = 'relationship' and @corresp">
                                             <xsl:text> (→ </xsl:text>
                                             <xsl:element name="a">
@@ -579,6 +581,80 @@
                                             </xsl:element>
                                         </xsl:if>
                                     </dd>
+                                </xsl:for-each>
+                                <!-- Personal relationships, from <listRelation type="personal">.
+                                     A directed relation (parent, grandparent, parent-in-law): every
+                                     person in @active holds the role named in @name towards every
+                                     person in @passive. A symmetric relation (spouse, sibling,
+                                     colleague): @mutual, between every two people listed. The
+                                     gendered label comes from <gender> of the person of the card.
+                                     Malformed relations, targets that name no person and repeated
+                                     lines are left out, as in people.py. -->
+                                <xsl:variable name="id" select="string(@xml:id)"/>
+                                <xsl:variable name="doc" select="root(.)"/>
+                                <xsl:variable name="thisfile" select="tokenize(base-uri($doc), '/')[last()]"/>
+                                <xsl:variable name="g" select="normalize-space(tei:gender)"/>
+                                <xsl:variable name="lines" as="xs:string*">
+                                    <xsl:for-each select="//tei:listRelation[@type = 'personal']/tei:relation[normalize-space(@name) != '']">
+                                        <xsl:variable name="act" select="distinct-values(tokenize(normalize-space(@active), ' '))"/>
+                                        <xsl:variable name="pas" select="distinct-values(tokenize(normalize-space(@passive), ' '))"/>
+                                        <xsl:variable name="mut" select="distinct-values(tokenize(normalize-space(@mutual), ' '))"/>
+                                        <!-- a token names this person if its id is this person's and it
+                                             points to no other file -->
+                                        <xsl:variable name="inAct" select="some $t in $act satisfies (substring-after($t, '#') = $id and (substring-before($t, '#') = '' or tokenize(substring-before($t, '#'), '/')[last()] = $thisfile))"/>
+                                        <xsl:variable name="inPas" select="some $t in $pas satisfies (substring-after($t, '#') = $id and (substring-before($t, '#') = '' or tokenize(substring-before($t, '#'), '/')[last()] = $thisfile))"/>
+                                        <xsl:variable name="inMut" select="some $t in $mut satisfies (substring-after($t, '#') = $id and (substring-before($t, '#') = '' or tokenize(substring-before($t, '#'), '/')[last()] = $thisfile))"/>
+                                        <xsl:variable name="valid" select="if (exists($mut)) then (empty($act) and empty($pas) and count($mut) ge 2) else (exists($act) and exists($pas))"/>
+                                        <xsl:variable name="n" select="normalize-space(@name)"/>
+                                        <xsl:variable name="sym" select="$n = ('spouse', 'sibling', 'colleague')"/>
+                                        <xsl:variable name="side"
+                                            select="if (not($valid)) then '' else if (exists($mut)) then (if ($inMut) then 'mutual' else '') else if ($inAct and $inPas) then '' else if ($inAct) then 'active' else if ($inPas) then 'passive' else ''"/>
+                                        <xsl:if test="$side != ''">
+                                            <xsl:variable name="formSide" select="if ($sym) then 'mutual' else $side"/>
+                                            <xsl:variable name="forms"
+                                                select="
+                                                    if ($n = 'spouse') then ('husband', 'wife', 'spouse')
+                                                    else if ($n = 'sibling') then ('brother', 'sister', 'sibling')
+                                                    else if ($formSide = 'mutual') then ($n, $n, $n)
+                                                    else if ($n = 'parent') then (if ($formSide = 'active') then ('father', 'mother', 'parent') else ('son', 'daughter', 'child'))
+                                                    else if ($n = 'grandparent') then (if ($formSide = 'active') then ('grandfather', 'grandmother', 'grandparent') else ('grandson', 'granddaughter', 'grandchild'))
+                                                    else if ($n = 'parent-in-law') then (if ($formSide = 'active') then ('father-in-law', 'mother-in-law', 'parent-in-law') else ('son-in-law', 'daughter-in-law', 'child-in-law'))
+                                                    else ($n, $n, $n)"/>
+                                            <xsl:variable name="label"
+                                                select="if ($g = 'm') then $forms[1] else if ($g = 'f') then $forms[2] else $forms[3]"/>
+                                            <xsl:variable name="others"
+                                                select="(if ($side = 'active') then $pas else if ($side = 'passive') then $act else $mut)[not(substring-after(., '#') = $id and (substring-before(., '#') = '' or tokenize(substring-before(., '#'), '/')[last()] = $thisfile))]"/>
+                                            <xsl:variable name="cert" select="if (@cert = 'low') then 'low' else ''"/>
+                                            <xsl:for-each select="$others">
+                                                <xsl:sequence select="concat($label, '|', $cert, '|', .)"/>
+                                            </xsl:for-each>
+                                        </xsl:if>
+                                    </xsl:for-each>
+                                </xsl:variable>
+                                <xsl:for-each select="distinct-values($lines)">
+                                    <xsl:variable name="label" select="tokenize(., '\|')[1]"/>
+                                    <xsl:variable name="cert" select="tokenize(., '\|')[2]"/>
+                                    <xsl:variable name="target" select="tokenize(., '\|')[3]"/>
+                                    <xsl:variable name="file" select="substring-before($target, '#')"/>
+                                    <xsl:variable name="src"
+                                        select="if ($file = '') then $doc else if (doc-available(resolve-uri($file, base-uri($doc)))) then doc(resolve-uri($file, base-uri($doc))) else ()"/>
+                                    <xsl:variable name="other"
+                                        select="$src//tei:person[@xml:id = substring-after($target, '#')][1]"/>
+                                    <xsl:if test="exists($other)">
+                                        <dt>
+                                            <strong>RELATIONSHIP</strong>
+                                        </dt>
+                                        <dd>
+                                            <xsl:value-of select="$label"/>
+                                            <xsl:if test="$cert = 'low'">?</xsl:if>
+                                            <xsl:text> (→ </xsl:text>
+                                            <a href="{replace($target, '\.xml#', '.html#')}">
+                                                <xsl:value-of
+                                                    select="normalize-space($other/tei:persName/tei:name[@type = 'full'])"/>
+                                                <xsl:text>)</xsl:text>
+                                            </a>
+                                        </dd>
+                                    </xsl:if>
                                 </xsl:for-each>
                             </dl>
                         </xsl:element>
