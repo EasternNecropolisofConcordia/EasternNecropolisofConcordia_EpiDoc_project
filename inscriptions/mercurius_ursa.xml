@@ -160,10 +160,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">fabricensis</note>
-                   <note type="rank">biarchus</note>
+                   <state type="occupation"><label>fabricensis</label></state>
+                   <state type="rank"><label>biarchus</label></state>
                    <note type="role">dedicator/deceased</note>
-                   <note type = "relationship" corresp="#ursa">husband</note>
                </person>
                <person xml:id="ursa">
                  <persName>
@@ -172,10 +171,9 @@
                      <name type = "cognomen" nymRef="latin">Ursa</name>
                      <name type="gens">Flavia</name>
                  </persName>
-                  <gender value="f">f</gender>
-                  <note type = "occupation">civilian</note>
+                  <gender>f</gender>
+                  <state type="occupation"><label>civilian</label></state>
                   <note type="role">dedicator/deceased</note>
-                  <note type = "relationship" corresp="#mercurius">wife</note>
               </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -183,6 +181,9 @@
                              active="#mercurius #ursa"
                              passive="#mercurius #ursa"
                              corresp="#w3"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="spouse" mutual="#mercurius #ursa"/>
                </listRelation>
            </listPerson>
         </particDesc>

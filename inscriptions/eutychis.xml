@@ -156,12 +156,8 @@
                        <name type="gens">Cicria</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#heracleon">wife</note>
-                   <note type="relationship" corresp="./eutychiana.xml#eutyches">daughter</note>
-                   <note type="relationship" corresp="./eutychiana.xml#mansueta">daughter</note>
-                   <note type="relationship" corresp="./eutychiana.xml#eutychiana">sister</note>
                </person>
                <person xml:id="heracleon">
                    <persName>
@@ -171,14 +167,18 @@
                        <name type="gens">Cicria</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#eutychis">husband</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#act-unexpressed"
                              active="#heracleon" passive="#eutychis"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="spouse" mutual="#eutychis #heracleon"/>
+                   <relation name="parent" active="./eutychiana.xml#eutyches ./eutychiana.xml#mansueta" passive="#eutychis"/>
+                   <relation name="sibling" mutual="./eutychiana.xml#eutychiana #eutychis"/>
                </listRelation>
            </listPerson>
         </particDesc>

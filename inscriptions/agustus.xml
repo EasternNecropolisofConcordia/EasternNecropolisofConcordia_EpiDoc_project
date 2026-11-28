@@ -150,9 +150,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#miles">miles</note>
-                   <note type="numerus">Mattiaci Seniores</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#miles"><label>miles</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#mattiaci-seniores"><label>Mattiaci Seniores</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

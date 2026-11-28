@@ -160,7 +160,7 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

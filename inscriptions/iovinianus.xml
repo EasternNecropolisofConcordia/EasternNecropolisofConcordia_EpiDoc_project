@@ -147,10 +147,8 @@
                         <name type="gens">Flavia</name>
                     </persName>
                     <gender>m</gender>
-                    <note type="occupation">soldier</note>
+                    <state type="occupation"><label>soldier</label></state>
                     <note type="role">dedicator</note>
-                    <note type="relationship" corresp="#iovinianus">son</note>
-                    <note type="relationship" corresp="#iovinus" cert="low">grandson</note>
                 </person>
                <person xml:id="iovinianus">
                    <persName>
@@ -159,12 +157,10 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#biarchus">biarchus</note>
-                   <note type="numerus">Equites Octavo Dalmatae</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#biarchus"><label>biarchus</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#numerus-dalmatarum-octavus"><label>Equites Octavo Dalmatae</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#florus">father</note>
-                   <note type="relationship" corresp="#iovinus" cert="low">son</note>
                </person>
                <person xml:id="iovinus">
                    <persName>
@@ -172,20 +168,17 @@
                        <name type="cognomen" nymRef="latin">Iovinus</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#protector">protector</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#protector"><label>protector</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#iovinianus" cert="low">father</note>
-                   <note type="relationship" corresp="#florus" cert="low">grandfather</note>
                </person>
                <person xml:id="collegaeioviniani" role="group">
                    <persName>
                        <name type="full">unknown</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
+                   <state type="occupation"><label>soldier</label></state>
                    <note type="role">mentioned</note>
-                   <note type="relationship" corresp="#iovinianus">colleague</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -196,6 +189,12 @@
                              ref="../vocabularies/taxonomy.xml#pono"
                              active="#iovinus" passive="#iovinianus"
                              corresp="#w6"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="parent" active="#iovinianus" passive="#florus"/>
+                   <relation name="grandparent" cert="low" active="#iovinus" passive="#florus"/>
+                   <relation name="parent" cert="low" active="#iovinus" passive="#iovinianus"/>
+                   <relation name="colleague" mutual="#collegaeioviniani #iovinianus"/>
                </listRelation>
            </listPerson>
         </particDesc>

@@ -162,9 +162,8 @@
                        <name type="gens">Cusica</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator/deceased</note>
-                   <note type="relationship" corresp="#paccianus">wife</note>
                </person>
                <person xml:id="paccianus">
                    <persName>
@@ -174,9 +173,8 @@
                        <name type="gens">Ennia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#sabina">husband</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -184,6 +182,9 @@
                              active="#sabina"
                              passive="#sabina #paccianus"
                              corresp="#w2"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="spouse" mutual="#paccianus #sabina"/>
                </listRelation>
            </listPerson>
         </particDesc>

@@ -144,9 +144,9 @@
                        <name type="cognomen" nymRef="germanic">Manio</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#miles">miles</note>
-                   <note type="numerus">Bructeri</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#miles"><label>miles</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#bructeri"><label>Bructeri</label></state>
                    <note type="role">deceased</note>
                </person>
                <listRelation>

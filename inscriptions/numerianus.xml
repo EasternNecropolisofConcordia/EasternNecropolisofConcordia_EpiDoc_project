@@ -195,7 +195,7 @@
                        <name type="cognomen" nymRef="latin">Numerianus</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">functionary</note>
+                   <state type="occupation"><label>functionary</label></state>
                    <note type="role">dedicator/deceased</note>
               </person>
                <listRelation>

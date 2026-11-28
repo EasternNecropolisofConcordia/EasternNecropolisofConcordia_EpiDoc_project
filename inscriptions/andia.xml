@@ -140,19 +140,17 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>unknown</gender>
-                   <note type="occupation" cert="low">soldier</note>
+                   <state type="occupation" cert="low"><label>soldier</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#andia" cert="low">colleague</note>
                </person>
                <person xml:id="otraustaguta">
                  <persName>
                      <name type="full">Otraustaguta</name>
                      <name type="cognomen" nymRef="germanic">Otraustaguta</name>
                  </persName>
-                  <gender value="m">m</gender>
-                  <note type="occupation">soldier</note>
+                  <gender>m</gender>
+                  <state type="occupation"><label>soldier</label></state>
                   <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#andia">colleague</note>
               </person>
               <person xml:id="felicitas">
                  <persName>
@@ -160,8 +158,8 @@
                      <name type="cognomen" nymRef="germanic">Ilateuta</name>
                      <name type="cognomen" nymRef="latin">Felicitas</name>
                  </persName>
-                  <gender value="f">f</gender>
-                  <note type="occupation">civilian</note>
+                  <gender>f</gender>
+                  <state type="occupation"><label>civilian</label></state>
                   <note type="role">dedicator</note>
               </person>
                <person xml:id="andia">
@@ -172,11 +170,10 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank">centenarius</note>
-                   <note type="numerus">Bracchiati</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank"><label>centenarius</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#bracchiati"><label>Bracchiati</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#otraustaguta">colleague</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -188,6 +185,10 @@
                              active="#flaviiservilii #otraustaguta #felicitas"
                              passive="../vocabularies/organizations.xml#ecclesia-concordiensis"
                              corresp="#w8"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="colleague" cert="low" mutual="#andia #flaviiservilii"/>
+                   <relation name="colleague" mutual="#andia #otraustaguta"/>
                </listRelation>
            </listPerson>
         </particDesc>

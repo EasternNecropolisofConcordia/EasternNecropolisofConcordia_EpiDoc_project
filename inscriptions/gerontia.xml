@@ -137,8 +137,8 @@
                      <name type="full">Gerontia</name>
                      <name type = "cognomen" nymRef="greek">Gerontia</name>
                  </persName>
-                  <gender value="f">f</gender>
-                  <note type = "occupation">civilian</note>
+                  <gender>f</gender>
+                  <state type="occupation"><label>civilian</label></state>
                   <note type = "role">dedicator/deceased</note>
               </person>
                <listRelation>

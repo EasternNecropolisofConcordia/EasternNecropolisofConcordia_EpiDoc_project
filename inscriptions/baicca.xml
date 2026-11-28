@@ -180,7 +180,7 @@
                        <name type="cognomen" nymRef="illyric">Baicca</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation" cert="low">civilian</note>
+                   <state type="occupation" cert="low"><label>civilian</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

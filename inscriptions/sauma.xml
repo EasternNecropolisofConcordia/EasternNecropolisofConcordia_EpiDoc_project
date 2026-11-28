@@ -154,13 +154,10 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#biarchus">biarchus</note>
-                   <note type="numerus">Equites Bracchiati</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#biarchus"><label>biarchus</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#equites-bracchiati"><label>Equites Bracchiati</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#viax">brother</note>
-                   <note type="relationship" corresp="#alagildus">colleague</note>
-                   <note type="relationship" corresp="#evingus">colleague</note>
                </person>
                <person xml:id="viax">
                    <persName>
@@ -169,9 +166,8 @@
                        <name type="gens">Flavia?</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation" cert="low">soldier</note>
+                   <state type="occupation" cert="low"><label>soldier</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#sauma">brother</note>
                </person>
                <person xml:id="evingus">
                    <persName>
@@ -179,12 +175,10 @@
                        <name type="cognomen" nymRef="germanic">Evingus</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#senator-military">senator</note>
-                   <note type="numerus">Equites Bracchiati</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#senator-military"><label>senator</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#equites-bracchiati"><label>Equites Bracchiati</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#sauma">colleague</note>
-                   <note type="relationship" corresp="#alagildus">colleague</note>
                </person>
                <person xml:id="alagildus">
                    <persName>
@@ -192,12 +186,10 @@
                        <name type="cognomen" nymRef="germanic">Alagildus</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#biarchus">biarchus</note>
-                   <note type="numerus">Equites Bracchiati</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#biarchus"><label>biarchus</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#equites-bracchiati"><label>Equites Bracchiati</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#sauma">colleague</note>
-                   <note type="relationship" corresp="#evingus">colleague</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -205,6 +197,12 @@
                              active="#viax #evingus #alagildus"
                              passive="#sauma"
                              corresp="#w3"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="sibling" mutual="#sauma #viax"/>
+                   <relation name="colleague" mutual="#alagildus #sauma"/>
+                   <relation name="colleague" mutual="#evingus #sauma"/>
+                   <relation name="colleague" mutual="#alagildus #evingus"/>
                </listRelation>
            </listPerson>
         </particDesc>

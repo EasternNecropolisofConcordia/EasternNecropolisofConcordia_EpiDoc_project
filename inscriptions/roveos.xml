@@ -140,9 +140,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#centenarius">centenarius</note>
-                   <note type="numerus">Equites Sagittarii Seniores</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#centenarius"><label>centenarius</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#equites-sagittarii-seniores"><label>Equites Sagittarii Seniores</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

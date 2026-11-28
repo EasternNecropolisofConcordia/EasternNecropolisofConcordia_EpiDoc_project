@@ -151,26 +151,27 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#ducenarius">ducenarius</note>
-                   <note type="numerus">Armaturarum</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#ducenarius"><label>ducenarius</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#numerus-armaturarum"><label>Armaturarum</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#collegaecascinivi">colleague</note>
                </person>
                <person xml:id="collegaecascinivi" role="group">
                    <persName>
                        <name type="full">unknown</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
+                   <state type="occupation"><label>soldier</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#cascinivus">colleague</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#comparo"
                              active="#collegaecascinivi" passive="#cascinivus"
                              corresp="#w2"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="colleague" mutual="#cascinivus #collegaecascinivi"/>
                </listRelation>
            </listPerson>
         </particDesc>

@@ -155,9 +155,8 @@
                        <name type="gens">Ateria</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator/deceased</note>
-                   <note type="relationship" corresp="#valeria">husband</note>
                </person>
                <person xml:id="valeria">
                    <persName>
@@ -168,9 +167,8 @@
                        <name type="gens">Valeria</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator/deceased</note>
-                   <note type="relationship" corresp="#maflorentius">wife</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -178,6 +176,9 @@
                              active="#maflorentius #valeria"
                              passive="#maflorentius #valeria"
                              corresp="#w1"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="spouse" mutual="#maflorentius #valeria"/>
                </listRelation>
            </listPerson>
         </particDesc>

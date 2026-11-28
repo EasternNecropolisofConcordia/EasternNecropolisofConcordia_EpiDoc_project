@@ -157,7 +157,7 @@
                        <name type="cognomen" nymRef="greek">Εἰνάχιος</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">deceased</note>
                </person>
                <person xml:id="hermias">
@@ -166,7 +166,7 @@
                      <name type="cognomen" nymRef="greek">Hermias</name>
                  </persName>
                   <gender>m</gender>
-                  <note type="occupation">civilian</note>
+                  <state type="occupation"><label>civilian</label></state>
                   <note type="role" cert="low">dedicator</note>
               </person>
                <person xml:id="cispia">
@@ -175,7 +175,7 @@
                      <name type="nomen">Cispia</name>
                  </persName>
                   <gender>f</gender>
-                  <note type="occupation">civilian</note>
+                  <state type="occupation"><label>civilian</label></state>
                   <note type="role" cert="low">dedicator</note>
               </person>
                <listRelation>

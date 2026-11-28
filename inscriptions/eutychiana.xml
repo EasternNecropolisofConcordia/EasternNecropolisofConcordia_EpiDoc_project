@@ -156,12 +156,8 @@
                        <name type="gens">Cicria</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#yperanthes">wife</note>
-                   <note type="relationship" corresp="#eutyches">daughter</note>
-                   <note type="relationship" corresp="#mansueta">daughter</note>
-                   <note type="relationship" corresp="./eutychis.xml#eutychis">sister</note>
                </person>
                <person xml:id="yperanthes">
                    <persName>
@@ -171,11 +167,8 @@
                        <name type="gens">Iulia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#eutychiana">husband</note>
-                   <note type="relationship" corresp="#eutyches">son-in-law</note>
-                   <note type="relationship" corresp="#mansueta">son-in-law</note>
                </person>
                <person xml:id="eutyches">
                    <persName>
@@ -188,12 +181,8 @@
                        <name type="gens">Cicria</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#mansueta">husband</note>
-                   <note type="relationship" corresp="#eutychiana">father</note>
-                   <note type="relationship" corresp="./eutychis.xml#eutychis">father</note>
-                   <note type="relationship" corresp="#yperanthes">father-in-law</note>
                </person>
                <person xml:id="mansueta">
                    <persName>
@@ -203,12 +192,8 @@
                        <name type="gens">Cicria</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator</note>
-                   <note type="relationship" corresp="#eutyches">wife</note>
-                   <note type="relationship" corresp="#eutychiana">mother</note>
-                   <note type="relationship" corresp="./eutychis.xml#eutychis">mother</note>
-                   <note type="relationship" corresp="#yperanthes">mother-in-law</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -217,6 +202,14 @@
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#act-unexpressed"
                              active="#eutyches #mansueta" passive="#eutychiana"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="spouse" mutual="#eutychiana #yperanthes"/>
+                   <relation name="parent" active="#eutyches #mansueta" passive="#eutychiana"/>
+                   <relation name="sibling" mutual="#eutychiana ./eutychis.xml#eutychis"/>
+                   <relation name="parent-in-law" active="#eutyches #mansueta" passive="#yperanthes"/>
+                   <relation name="spouse" mutual="#eutyches #mansueta"/>
+                   <relation name="parent" active="#eutyches #mansueta" passive="./eutychis.xml#eutychis"/>
                </listRelation>
            </listPerson>
         </particDesc>

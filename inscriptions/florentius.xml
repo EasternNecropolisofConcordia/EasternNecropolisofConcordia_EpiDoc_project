@@ -152,8 +152,8 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">fabricensis</note>
-                   <note type="rank" ana="#miles">miles</note>
+                   <state type="occupation"><label>fabricensis</label></state>
+                   <state type="rank" ana="#miles"><label>miles</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

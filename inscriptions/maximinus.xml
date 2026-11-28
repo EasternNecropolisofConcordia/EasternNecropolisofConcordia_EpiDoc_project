@@ -152,10 +152,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">functionary</note>
-                   <note type="rank">unknown</note>
+                   <state type="occupation"><label>functionary</label></state>
+                   <state type="rank"><label>unknown</label></state>
                    <note type="role">dedicator/deceased</note>
-                   <note type="relationship" corresp="#maximus" cert="low">brother</note>
                </person>
                <person xml:id="maximus">
                     <persName>
@@ -164,9 +163,8 @@
                        <name type="gens">Flavia?</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation" cert="low">civilian</note>
+                   <state type="occupation" cert="low"><label>civilian</label></state>
                    <note type="role">dedicator (completion)</note>
-                   <note type="relationship" corresp="#maximinus" cert="low">brother</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -177,6 +175,9 @@
                              ref="../vocabularies/taxonomy.xml#confero"
                              active="#maximus" passive="#maximinus"
                              corresp="#w2"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="sibling" cert="low" mutual="#maximinus #maximus"/>
                </listRelation>
            </listPerson>
         </particDesc>

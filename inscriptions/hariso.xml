@@ -150,9 +150,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">soldier</note>
-                   <note type="rank" ana="#magister-primus">magister primus</note>
-                   <note type="numerus">Heruli Seniores</note>
+                   <state type="occupation"><label>soldier</label></state>
+                   <state type="rank" ana="#magister-primus"><label>magister primus</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#numerus-erulorum-seniorum"><label>Heruli Seniores</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

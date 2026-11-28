@@ -152,13 +152,12 @@
                    <persName>
                        <name type="full">Cocceius Ursus</name>
                        <name type="nomen">Cocceius</name>
-                       <name type="cognomen" nymRef="greek">Ursus</name>
+                       <name type="cognomen" nymRef="latin">Ursus</name>
                        <name type="gens">Cocceia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">dedicator/deceased</note>
-                   <note type="relationship" corresp="#anon1">husband</note>
                </person>
                <person xml:id="anon1">
                    <persName>
@@ -166,9 +165,8 @@
                        <name type="cognomen">?</name>
                    </persName>
                    <gender>f</gender>
-                   <note type="occupation">civilian</note>
+                   <state type="occupation"><label>civilian</label></state>
                    <note type="role">deceased</note>
-                   <note type="relationship" corresp="#ursus">wife</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
@@ -176,6 +174,9 @@
                              active="#ursus"
                              passive="#ursus #anon1"
                              corresp="#w2"/>
+               </listRelation>
+               <listRelation type="personal">
+                   <relation name="spouse" mutual="#anon1 #ursus"/>
                </listRelation>
            </listPerson>
         </particDesc>

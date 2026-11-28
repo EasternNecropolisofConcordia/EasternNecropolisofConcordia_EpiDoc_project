@@ -168,9 +168,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation" ana="#soldier">soldier</note>
-                   <note type="rank" ana="#protector">protector</note>
-                   <note type="numerus">Armigeri Defensores Seniores</note>
+                   <state type="occupation" ana="#soldier"><label>soldier</label></state>
+                   <state type="rank" ana="#protector"><label>protector</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#armigeri"><label>Armigeri Defensores Seniores</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>

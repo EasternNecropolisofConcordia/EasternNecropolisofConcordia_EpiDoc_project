@@ -174,9 +174,9 @@
                        <name type="gens">Flavia</name>
                    </persName>
                    <gender>m</gender>
-                   <note type="occupation" ana="#soldier">soldier</note>
-                   <note type="rank" ana="#protector-domesticus">domesticus</note>
-                   <note type="numerus">Batavi Seniores</note>
+                   <state type="occupation" ana="#soldier"><label>soldier</label></state>
+                   <state type="rank" ana="#protector-domesticus"><label>domesticus</label></state>
+                   <state type="numerus" ref="../vocabularies/organizations.xml#equites-batavi-seniores"><label>Batavi Seniores</label></state>
                    <note type="role">dedicator/deceased</note>
                </person>
                <listRelation>
