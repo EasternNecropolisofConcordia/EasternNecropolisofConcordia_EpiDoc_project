@@ -5,7 +5,7 @@
     <teiHeader>
         <fileDesc>
             <titleStmt>
-                <title>The Inscription of Ursus and ?</title>
+                <title>The Inscription of Ursus and his Unknown Wife</title>
                 <author>Leonardo Battistella</author>
             </titleStmt>
             <publicationStmt>
@@ -162,7 +162,7 @@
                <person xml:id="anon1">
                    <persName>
                        <name type="full">Unknown wife</name>
-                       <name type="cognomen">?</name>
+                       <name type="cognomen">[---]</name>
                    </persName>
                    <gender>f</gender>
                    <state type="occupation"><label>civilian</label></state>
