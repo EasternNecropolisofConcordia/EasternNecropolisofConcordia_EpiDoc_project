@@ -5,6 +5,11 @@ on:
       - main  # Si attiva ogni volta che carichi qualcosa sul branch main
 permissions:
   contents: write  # Fondamentale per permettere a GitHub di salvare i file generati
+concurrency:
+  # Ogni commit avvia un'esecuzione: se ne carichi diversi di seguito, quella
+  # nuova annulla quella ancora in corso, e solo l'ultima pubblica il sito.
+  group: deploy
+  cancel-in-progress: true
 jobs:
 
   validate:
