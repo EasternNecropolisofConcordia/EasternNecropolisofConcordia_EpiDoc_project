@@ -44,6 +44,36 @@
                     a stated reason given in its own <gi>gloss</gi>: Latin would have required
                     either coining a term, which this project does not do, or reusing one that is
                     already taken by another vocabulary of this same corpus.</p>
+                <p>Person records. The occupation, the military rank and the unit of a person
+                    are each recorded as a <gi>state</gi> whose <att>type</att> is
+                    <val>occupation</val>, <val>rank</val> or <val>numerus</val>, with the value
+                    in a <gi>label</gi>; the rank points to its category in this file with
+                    <att>ana</att>, and the unit points with <att>ref</att> to the same
+                    organization as the <gi>rs</gi> that names it in the edition. The part a
+                    person plays in the inscription is recorded as a <gi>note</gi> of
+                    <att>type</att> <val>role</val>.</p>
+                <p>Relations between people. Each inscription records two kinds of relation
+                    inside its <gi>listPerson</gi>, each stated once. Acts are recorded in a
+                    <gi>listRelation</gi> whose relations carry <att>name</att>
+                    (<val>dedicatio</val> or <val>commendatio</val>) and point with
+                    <att>ref</att> to the act in this file: <att>active</att> names who performs
+                    the act, <att>passive</att> for whom or to whom, and <att>corresp</att> the
+                    verb in the edition. Personal relationships, that is kinship and the bond
+                    between colleagues, are recorded in a <gi>listRelation</gi> of
+                    <att>type</att> <val>personal</val>. Asymmetric relationships
+                    (<val>parent</val>, <val>grandparent</val>, <val>parent-in-law</val>) use
+                    <att>active</att> and <att>passive</att>: every person in <att>active</att>
+                    holds the role named in <att>name</att> with respect to every person in
+                    <att>passive</att>, so that two parents of one child are a single relation.
+                    Symmetric relationships (<val>spouse</val>, <val>sibling</val>,
+                    <val>colleague</val>) use <att>mutual</att> and name two people each, one
+                    relation for each bond. Relationship names are gender-neutral: the gendered
+                    form shown on the website (father, mother, son, daughter…) is produced from
+                    the person's <gi>gender</gi>, so that it is not stated twice. A relation with
+                    a person recorded in another inscription points to that file
+                    (<code>./eutychiana.xml#eutyches</code>), is kept apart from the relations
+                    read in the text of the inscription, and is recorded in each of the two
+                    files, so that both pages show it.</p>
             </projectDesc>
             <classDecl>
                 <taxonomy xml:id="decorations">
