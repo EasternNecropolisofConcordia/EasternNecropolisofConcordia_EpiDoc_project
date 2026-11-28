@@ -114,9 +114,9 @@ def collect_markers(xml_dir: str) -> list:
 
                         people_names.append(display_name)
 
-                        # Occupation
+                        # Occupation: <state type="occupation"><label>
                         oc = xp.evaluate(
-                            ".//*[local-name()='note'][@type='occupation']"
+                            ".//*[local-name()='state'][@type='occupation']/*[local-name()='label']"
                         )
                         occupation = (oc.item_at(0).string_value.strip()
                                       if oc and oc.size > 0 else "")

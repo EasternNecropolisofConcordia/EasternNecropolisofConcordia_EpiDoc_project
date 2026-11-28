@@ -18,24 +18,71 @@ def get_xml_id(xpath_processor):
     return None
 
 
-def read_note(n):
-    """Read a <note> into a dict.
+# Children of <person> read as entries of the card, in document order:
+# <state> (occupation, rank, numerus: the value is in its <label>) and
+# <note> (role).
+PERSON_ENTRIES = "./*[local-name()='state' or local-name()='note']"
 
-    @cert is kept as data. The question mark is added at rendering time, so the
-    value itself stays unfragmented in the sidebar facets: 'son' and 'son?' are
-    one entry, not two.
+
+def read_note(n, xpath_processor=None):
+    """Read a <state> or a <note> of a person into a dict.
+
+    For <state> the value is the text of its <label>; for <note> it is the
+    text of the note. @cert is kept as data. The question mark is added at
+    rendering time, so the value itself stays unfragmented in the sidebar
+    facets: 'son' and 'son?' are one entry, not two.
     """
+    value = n.string_value.strip()
+    if n.name and n.name.endswith('state') and xpath_processor is not None:
+        xpath_processor.set_context(xdm_item=n)
+        labels = xpath_processor.evaluate("./*[local-name()='label']")
+        value = " ".join(labels.item_at(k).string_value.strip()
+                         for k in range(labels.size)) if labels and labels.size > 0 else ""
     return {
         'type': n.get_attribute_value("type") or "info",
-        'value': n.string_value.strip(),
+        'value': value,
         'corresp': n.get_attribute_value("corresp"),
         'cert': n.get_attribute_value("cert"),
     }
 
 
 def note_key(note):
-    """Identity of a note: same type, same value, same target."""
-    return (note['type'], note['value'], note['corresp'])
+    """Identity of a note: same type, same value, same target.
+
+    The target is compared by identifier alone, so that '#eutyches' and
+    './eutychiana.xml#eutyches' count as the same person.
+    """
+    target = note['corresp'].split('#')[-1] if note['corresp'] else None
+    return (note['type'], note['value'], target)
+
+
+# Personal relationships (kinship and colleagues) are stated once, as
+# <relation> in <listRelation type="personal">.
+# - A directed relation (parent, grandparent, parent-in-law) has @active and
+#   @passive: every person in @active holds the role named in @name towards
+#   every person in @passive ("P1 and P2 are parents of P3 and P4").
+# - A symmetric relation (spouse, sibling, colleague) has @mutual: it holds
+#   between every two of the people listed.
+# The label shown on the card is produced here from <gender> of the person
+# whose card it is: (masculine, feminine, unknown).
+MUTUAL_NAMES = {'spouse', 'sibling', 'colleague'}
+DIRECTED_NAMES = {'parent', 'grandparent', 'parent-in-law'}
+KINSHIP_FORMS = {
+    ('parent', 'active'): ('father', 'mother', 'parent'),
+    ('parent', 'passive'): ('son', 'daughter', 'child'),
+    ('grandparent', 'active'): ('grandfather', 'grandmother', 'grandparent'),
+    ('grandparent', 'passive'): ('grandson', 'granddaughter', 'grandchild'),
+    ('parent-in-law', 'active'): ('father-in-law', 'mother-in-law', 'parent-in-law'),
+    ('parent-in-law', 'passive'): ('son-in-law', 'daughter-in-law', 'child-in-law'),
+    ('spouse', 'mutual'): ('husband', 'wife', 'spouse'),
+    ('sibling', 'mutual'): ('brother', 'sister', 'sibling'),
+    ('colleague', 'mutual'): ('colleague', 'colleague', 'colleague'),
+}
+
+
+def kinship_label(name, side, gender):
+    forms = KINSHIP_FORMS.get((name, side), (name, name, name))
+    return forms[0] if gender == 'm' else forms[1] if gender == 'f' else forms[2]
 
 
 def run():
@@ -53,7 +100,11 @@ def run():
 
     with PySaxonProcessor(license=False) as proc:
         xpath_processor = proc.new_xpath_processor()
-        files = [f for f in os.listdir(xml_dir) if f.lower().endswith('.xml')]
+        # sorted: the order of the cards' links and lines must not depend on
+        # the order in which the file system lists the files
+        files = sorted(f for f in os.listdir(xml_dir) if f.lower().endswith('.xml'))
+        # (file, xml:id) of every person, to check the targets of relations
+        person_index = set()
 
         # FIRST PASS: collect all names
         for filename in files:
@@ -73,6 +124,7 @@ def run():
                         
                         if p_id:
                             full_name_item = xpath_processor.evaluate(".//*[local-name()='name'][@type='full']")
+                            person_index.add((filename, p_id))
                             if full_name_item and full_name_item.size > 0:
                                 people_names[p_id] = full_name_item.item_at(0).string_value.strip()
             except:
@@ -128,10 +180,10 @@ def run():
                             people_data[p_id]['links'].append({'title': display_title, 'url': target_link})
                             
                             # Add notes if not already present
-                            note_elements_new = xpath_processor.evaluate(".//*[local-name()='note']")
+                            note_elements_new = xpath_processor.evaluate(PERSON_ENTRIES)
                             if note_elements_new and note_elements_new.size > 0:
                                 for j in range(note_elements_new.size):
-                                    new_note = read_note(note_elements_new.item_at(j))
+                                    new_note = read_note(note_elements_new.item_at(j), proc.new_xpath_processor())
 
                                     existing = None
                                     for candidate in people_data[p_id]['notes']:
@@ -190,10 +242,10 @@ def run():
                         # Notes
                         notes_data = []
                         occupation = None
-                        note_elements = xpath_processor.evaluate(".//*[local-name()='note']")
+                        note_elements = xpath_processor.evaluate(PERSON_ENTRIES)
                         if note_elements and note_elements.size > 0:
                             for j in range(note_elements.size):
-                                note = read_note(note_elements.item_at(j))
+                                note = read_note(note_elements.item_at(j), proc.new_xpath_processor())
                                 notes_data.append(note)
 
                                 if note['type'] == "occupation":
@@ -233,6 +285,119 @@ def run():
             except Exception as e:
                 print(f"Error on {filename}: {e}")
 
+        # THIRD PASS: personal relationships, from <listRelation type="personal">.
+        # Each relation gives a RELATIONSHIP line to every person it names, with
+        # the label in that person's gender and a link to the other person.
+        # A relation recorded in two files yields one line.
+        def resolve(token, filename):
+            """'#id' or './file.xml#id' -> bare id, or None if no such person."""
+            if '#' not in token:
+                return None
+            file_part, pid = token.split('#', 1)
+            target_file = os.path.basename(file_part) if file_part else filename
+            if (target_file, pid) not in person_index:
+                return None
+            return pid
+
+        def unique(tokens):
+            seen = []
+            for t in tokens:
+                if t not in seen:
+                    seen.append(t)
+            return seen
+
+        for filename in files:
+            xml_path = os.path.join(xml_dir, filename)
+            try:
+                node = proc.parse_xml(xml_file_name=xml_path)
+                xpath_processor.set_context(xdm_item=node)
+                rels = xpath_processor.evaluate(
+                    "//*[local-name()='listRelation'][@type='personal']/*[local-name()='relation']")
+                if rels is None or rels.size == 0:
+                    continue
+                for i in range(rels.size):
+                    rel = rels.item_at(i)
+                    name = (rel.get_attribute_value("name") or "").strip()
+                    cert = rel.get_attribute_value("cert")
+                    mutual = unique((rel.get_attribute_value("mutual") or "").split())
+                    active = unique((rel.get_attribute_value("active") or "").split())
+                    passive = unique((rel.get_attribute_value("passive") or "").split())
+                    where = f"{filename}, relation {i + 1} ({name or 'no @name'})"
+
+                    # Malformed relations are reported and skipped, never guessed.
+                    if not name:
+                        print(f"  WARNING {where}: relation without @name, skipped")
+                        continue
+                    if mutual and (active or passive):
+                        print(f"  WARNING {where}: @mutual together with @active/@passive, skipped")
+                        continue
+                    if not mutual and not (active and passive):
+                        print(f"  WARNING {where}: needs @mutual, or both @active and @passive; skipped")
+                        continue
+                    if mutual and len(mutual) < 2:
+                        print(f"  WARNING {where}: @mutual names fewer than two people, skipped")
+                        continue
+                    if mutual and name in DIRECTED_NAMES:
+                        print(f"  WARNING {where}: '{name}' has a direction, but is written with @mutual")
+                    if not mutual and name in MUTUAL_NAMES:
+                        print(f"  WARNING {where}: '{name}' is symmetric, but is written with @active/@passive")
+                    if name not in MUTUAL_NAMES | DIRECTED_NAMES:
+                        print(f"  WARNING {where}: no gendered forms for '{name}', shown as written")
+
+                    # Every token must name a person; otherwise the relation is
+                    # reported once and only its valid pairs are kept.
+                    for token in (mutual or active + passive):
+                        if resolve(token, filename) is None:
+                            print(f"  WARNING {where}: '{token}' points to no person, its pairs skipped")
+
+                    # Every pair the relation states, as (me, side, other).
+                    if mutual:
+                        pairs = [(me, 'mutual', other) for me in mutual for other in mutual if other != me]
+                    else:
+                        pairs = []
+                        for a in active:
+                            for b in passive:
+                                if a == b:
+                                    print(f"  WARNING {where}: {a} is both @active and @passive, pair skipped")
+                                    continue
+                                pairs.append((a, 'active', b))
+                                pairs.append((b, 'passive', a))
+                        # keep the lines of each person together, in the order of the XML
+                        pairs.sort(key=lambda x: 0 if x[1] == 'active' else 1)
+
+                    for me, side, other in pairs:
+                        pid = resolve(me, filename)
+                        other_id = resolve(other, filename)
+                        if pid is None or other_id is None:
+                            continue
+                        if pid not in people_data:
+                            print(f"  WARNING {where}: no card for '{pid}', pair skipped")
+                            continue
+                        # a symmetric name written with a direction still gets the
+                        # symmetric forms (husband/wife), on both sides
+                        form_side = 'mutual' if name in MUTUAL_NAMES else side
+                        new_note = {
+                            'type': 'relationship',
+                            'value': kinship_label(name, form_side, people_data[pid]['gender']),
+                            'corresp': other,
+                            'cert': cert,
+                        }
+                        existing = None
+                        for candidate in people_data[pid]['notes']:
+                            if note_key(candidate) == note_key(new_note):
+                                existing = candidate
+                                break
+                        if existing is None:
+                            people_data[pid]['notes'].append(new_note)
+                        elif existing['cert'] != new_note['cert']:
+                            print(f"  WARNING {pid}: '{new_note['value']}' is "
+                                  f"cert={existing['cert']} elsewhere and "
+                                  f"cert={new_note['cert']} in {filename}")
+                            if new_note['cert'] == 'low':
+                                existing['cert'] = 'low'
+            except Exception as e:
+                print(f"Error on {filename}: {e}")
+
     # Helper: capitalize first letter of a string
     def cap(s):
         return s[0].upper() + s[1:] if s else s
@@ -255,17 +420,21 @@ def run():
         data_attrs.append(f'data-gender="{p["gender"]}"')
         
         # Collect all values for filters
-        gens_set = set()
-        origin_set = set()
+        # lists, not sets: a set comes out in a different order at every run,
+        # so the page would change at each build with the same data
+        gens_vals = []
+        origin_vals = []
         occupation_val = ""
         role_vals = []
         relationship_vals = []
         
         for name in p['names']:
             if name['type'] == 'gens' and name['value']:
-                gens_set.add(name['value'])
+                if name['value'] not in gens_vals:
+                    gens_vals.append(name['value'])
             if name['type'] == 'cognomen' and name.get('nymref'):
-                origin_set.add(name['nymref'])
+                if name['nymref'] not in origin_vals:
+                    origin_vals.append(name['nymref'])
         
         for note in p['notes']:
             if note['type'] == 'occupation':
@@ -275,8 +444,8 @@ def run():
             elif note['type'] == 'relationship':
                 relationship_vals.append(note['value'])
         
-        data_attrs.append(f'data-gens="{",".join(gens_set)}"')
-        data_attrs.append(f'data-origin="{",".join(origin_set)}"')
+        data_attrs.append(f'data-gens="{",".join(gens_vals)}"')
+        data_attrs.append(f'data-origin="{",".join(origin_vals)}"')
         data_attrs.append(f'data-occupation="{occupation_val}"')
         data_attrs.append(f'data-role="{",".join(role_vals)}"')
         data_attrs.append(f'data-relationship="{",".join(relationship_vals)}"')
