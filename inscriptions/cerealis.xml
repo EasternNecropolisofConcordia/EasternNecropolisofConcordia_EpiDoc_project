@@ -196,7 +196,7 @@
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#renovo"
                              active="#asteria"
-                             passive="#asteria"
+                             passive="#cerealis"
                              corresp="#w2"/>
                </listRelation>
                <listRelation type="personal">
