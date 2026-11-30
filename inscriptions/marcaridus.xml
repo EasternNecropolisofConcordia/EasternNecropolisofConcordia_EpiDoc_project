@@ -157,12 +157,12 @@
                    <state type="occupation"><label>soldier</label></state>
                    <state type="rank"><label>tribunus</label></state>
                    <state type="numerus" ref="../vocabularies/organizations.xml#iovii-iuniores"><label>Iovii Iuniores</label></state>
-                   <note type="role">dedicator/deceased</note>
+                   <note type="role">deceased</note>
                </person>
                <listRelation>
-                   <relation name="dedicatio" cert="low"
+                   <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#act-unexpressed"
-                             active="#marcaridus" passive="#marcaridus"/>
+                             passive="#marcaridus"/>
                </listRelation>
            </listPerson>
         </particDesc>

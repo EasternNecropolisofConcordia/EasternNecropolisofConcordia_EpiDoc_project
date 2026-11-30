@@ -196,12 +196,12 @@
                    </persName>
                    <gender>m</gender>
                    <state type="occupation"><label>functionary</label></state>
-                   <note type="role">dedicator/deceased</note>
+                   <note type="role">deceased</note>
               </person>
                <listRelation>
-                   <relation name="dedicatio" cert="low"
+                   <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#act-unexpressed"
-                             active="#numerianus" passive="#numerianus"/>
+                             passive="#numerianus"/>
                </listRelation>
            </listPerson>
         </particDesc>

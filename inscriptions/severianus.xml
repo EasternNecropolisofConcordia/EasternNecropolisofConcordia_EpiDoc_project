@@ -150,13 +150,12 @@
                    <state type="occupation"><label>soldier</label></state>
                    <state type="rank" ana="#centenarius"><label>centenarius</label></state>
                    <state type="numerus" ref="../vocabularies/organizations.xml#equites-catafractarii"><label>Equites Catafractorum</label></state>
-                   <note type="role" cert="low">dedicator/deceased</note>
+                   <note type="role">deceased</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#act-unexpressed"
-                             active="#severianus" passive="#severianus"
-                             cert="low"/>
+                             passive="#severianus"/>
                </listRelation>
            </listPerson>
         </particDesc>
