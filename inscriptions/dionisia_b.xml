@@ -180,6 +180,7 @@
                <listRelation>
                    <relation name="dedicatio" cert="low"
                              ref="../vocabularies/taxonomy.xml#act-lost"
+                             active="./dionisia_a.xml#ap_"
                              passive="#dionisia"/>
                </listRelation>
                <listRelation type="personal">
