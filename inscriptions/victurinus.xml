@@ -158,6 +158,7 @@
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#emo"
+                             active="#victurinus"
                              passive="#victurinus"
                              corresp="#w4"/>
                </listRelation>
