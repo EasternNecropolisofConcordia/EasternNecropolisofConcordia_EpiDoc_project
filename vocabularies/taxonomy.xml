@@ -56,9 +56,10 @@
                     inside its <gi>listPerson</gi>, each stated once. Acts are recorded in a
                     <gi>listRelation</gi> whose relations carry <att>name</att>
                     (<val>dedicatio</val> or <val>commendatio</val>) and point with
-                    <att>ref</att> to the act in this file: <att>active</att> names who performs
-                    the act, <att>passive</att> for whom or to whom, and <att>corresp</att> the
-                    verb in the edition. Personal relationships, that is kinship and the bond
+                    <att>ref</att> to the act in this file: <att>active</att> names who
+                    commissions the act, that is who wills it or pays for it, even when the verb
+                    is passive and no agent is expressed, <att>passive</att> for whom or to whom,
+                    and <att>corresp</att> the verb in the edition. Personal relationships, that is kinship and the bond
                     between colleagues, are recorded in a <gi>listRelation</gi> of
                     <att>type</att> <val>personal</val>. Asymmetric relationships
                     (<val>parent</val>, <val>grandparent</val>, <val>parent-in-law</val>) use
