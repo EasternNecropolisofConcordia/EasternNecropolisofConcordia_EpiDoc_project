@@ -132,7 +132,7 @@
                    <note type="role">deceased</note>
                </person>
                <listRelation>
-                   <relation name="dedicatio" cert="low"
+                   <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#act-unexpressed"
                              passive="#paulina"/>
                </listRelation>
