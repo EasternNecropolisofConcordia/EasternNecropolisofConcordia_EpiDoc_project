@@ -179,11 +179,19 @@
                    </persName>
                    <gender>m</gender>
                    <state type="occupation"><label>functionary</label></state>
-                   <note type="role">dedicator/deceased</note>
+                   <note type="role">deceased</note>
+               </person>
+               <person xml:id="amicus_saturnini">
+                   <persName>
+                       <name type="full">Unknown friend</name>
+                   </persName>
+                   <gender>m</gender>
+                   <note type="role">dedicator</note>
                </person>
                <listRelation>
                    <relation name="dedicatio"
                              ref="../vocabularies/taxonomy.xml#sepelio"
+                             active="#amicus_saturnini"
                              passive="#saturninus"
                              corresp="#w3"/>
                </listRelation>
