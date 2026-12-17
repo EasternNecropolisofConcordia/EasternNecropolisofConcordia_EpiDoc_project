@@ -403,7 +403,7 @@
                 <ab>
                     <lb n="1"/>Ego magister <persName ref="#baicca">Baicca</persName><pc type="editorial">,</pc> <anchor xml:id="a-deproprio-1"/>de
                     <lb n="2"/>proprio meo arca<supplied reason="omitted">m</supplied> mihi
-                    <lb n="3"/><w xml:id="w1" lemma="comparo"><choice><reg>comparavi</reg><orig>conparavi</orig></choice></w><anchor xml:id="a-deproprio-2"/><pc type="editorial">.</pc> <anchor xml:id="a-sanctio-1"/>Si qui eam
+                    <lb n="3"/><w xml:id="w1" lemma="comparo"><choice><reg>comparavi</reg><orig>conparavi</orig></choice></w><anchor xml:id="a-deproprio-2"/><pc type="editorial">.</pc> <anchor xml:id="a-sanctio-1"/>Si quis eam
                     <lb n="4"/>voluerit aperire<pc type="editorial">,</pc> <choice><reg>dabit</reg><orig>davit</orig></choice>
                     <lb n="5"/><rs type="socecon" ref="../vocabularies/organizations.xml#fiscus" ana="../vocabularies/taxonomy.xml#fine-recipient">fisci</rs> viribus <measure xml:id="m1" type="poena" unit="libra" commodity="argentum" quantity="5"><w xml:id="w2"><expan><abbr>ar<supplied reason="lost" cert="high">g</supplied></abbr><ex>enti</ex></expan></w> <expan><abbr><hi rend="supraline">p</hi></abbr><ex>ondo</ex></expan> <expan><abbr>n</abbr><ex>ummum</ex></expan> <num value="5">V</num></measure><anchor xml:id="a-sanctio-2"/><pc type="editorial">.</pc>
                 </ab>
